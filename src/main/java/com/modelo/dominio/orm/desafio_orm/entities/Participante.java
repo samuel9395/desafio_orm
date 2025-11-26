@@ -2,8 +2,11 @@ package com.modelo.dominio.orm.desafio_orm.entities;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
-@Table(name = "tb_participantes")
+@Table(name = "tb_participante")
 public class Participante {
 
     @Id
@@ -12,9 +15,9 @@ public class Participante {
     private String nome;
     private String email;
 
-    @ManyToOne
-    @JoinColumn(name = "participante_id")
-    private Atividade participante;
+    // Correção: ManyToMany com atividade
+    @ManyToMany(mappedBy = "participantes")
+    private List<Atividade> atividades = new ArrayList<>();
 
     public Participante() {}
 
@@ -48,11 +51,7 @@ public class Participante {
         this.email = email;
     }
 
-    public Atividade getParticipante() {
-        return participante;
-    }
-
-    public void setParticipante(Atividade participante) {
-        this.participante = participante;
+    public List<Atividade> getAtividades() {
+        return atividades;
     }
 }

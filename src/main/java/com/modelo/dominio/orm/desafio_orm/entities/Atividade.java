@@ -16,26 +16,23 @@ public class Atividade {
     private String descricao;
     private Double preco;
 
-    @OneToMany(mappedBy = "participante")
+    @ManyToMany
+    @JoinTable(
+        name = "tb_atividade_participante",
+        joinColumns = @JoinColumn(name = "atividade_id"),
+        inverseJoinColumns = @JoinColumn(name = "participante_id")
+    )
     private Set<Participante> participantes = new HashSet<>();
 
     @ManyToOne
     @JoinColumn(name = "categoria_id")
     private Categoria categoria;
 
-    @OneToOne
-    @JoinColumn(name = "bloco_id")
-    private Bloco bloco;
+    @OneToMany(mappedBy = "atividade", cascade = CascadeType.ALL)
+    private Set<Bloco> bloco = new HashSet<>();
 
-    public Bloco getBloco() {
-        return bloco;
+    public Atividade() {
     }
-
-    public void setBloco(Bloco bloco) {
-        this.bloco = bloco;
-    }
-
-    public Atividade() {}
 
     public Atividade(Integer id, String nome, String descricao, Double preco) {
         this.id = id;
